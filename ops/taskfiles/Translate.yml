@@ -1,0 +1,36 @@
+version: '3'
+
+tasks:
+
+  # Api App
+  i18-extract:
+    desc: Extract all translates from project to .pot file (in Api App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_API}} pybabel extract -F base/configs/babel.cfg -o i18n/messages.pot .'
+
+  i18-init:
+    desc: Init (in Api App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_API}} pybabel init -i i18n/messages.pot -d i18n -l en'
+
+  i18-update:
+    desc: Update existing .po locale files from .pot file (in Api App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_API}} pybabel update -i i18n/messages.pot -d i18n'
+
+  i18-compile:
+    desc: Compile translated .po to .mo files (in Api App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_API}} pybabel compile -d i18n -f'
+
+  # Admin App
+  makemessages:
+    desc: Make translate messages (in Admin App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_ADMIN}} python app_admin/manage.py makemessages --all --no-wrap --domain django --ignore modules --ignore domains --ignore worker --ignore api --ignore base'
+
+  compilemessages:
+    desc: Compile translate messages (in Admin App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_ADMIN}} python app_admin/manage.py compilemessages --use-fuzzy'
+

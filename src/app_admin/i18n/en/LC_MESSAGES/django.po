@@ -1,0 +1,204 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-10 17:02+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: app_admin/users/admin.py:37 app_admin/users/admin.py:123
+msgid "Personal info"
+msgstr ""
+
+#: app_admin/users/admin.py:39
+msgid "Permissions"
+msgstr ""
+
+#: app_admin/users/admin.py:49 app_admin/users/admin.py:125
+msgid "Credentials"
+msgstr ""
+
+#: app_admin/users/admin.py:50 app_admin/users/admin.py:126
+msgid "Meta"
+msgstr ""
+
+#: app_admin/users/admin.py:74
+msgid "ERROR: not allowed to set superuser/staff"
+msgstr ""
+
+#: app_admin/users/admin.py:82
+msgid "ERROR: cannot change password of other superuser"
+msgstr ""
+
+#: app_admin/users/admin.py:89
+msgid "ERROR: not allowed to change password"
+msgstr ""
+
+#: app_admin/users/admin.py:99
+msgid "ERROR: cannot change email of other user"
+msgstr ""
+
+#: app_admin/users/admin.py:124
+msgid "Contacts"
+msgstr ""
+
+#: app_admin/users/apps.py:8 app_admin/users/apps.py:9
+#: app_admin/users/models.py:83
+msgid "Users"
+msgstr ""
+
+#: app_admin/users/models.py:22 app_admin/users/models.py:70
+msgid "email"
+msgstr ""
+
+#: app_admin/users/models.py:27 app_admin/users/models.py:72
+msgid "password"
+msgstr ""
+
+#: app_admin/users/models.py:30
+msgid "Hashed password | If password was filled in, will be hashed and stored | Updatable by SuperUser & Admin them self"
+msgstr ""
+
+#: app_admin/users/models.py:34 app_admin/users/models.py:73
+msgid "name"
+msgstr ""
+
+#: app_admin/users/models.py:38
+msgid "is superuser"
+msgstr ""
+
+#: app_admin/users/models.py:39
+msgid "If superuser no group is needed"
+msgstr ""
+
+#: app_admin/users/models.py:42
+msgid "is active"
+msgstr ""
+
+#: app_admin/users/models.py:43
+msgid "Is able to login?"
+msgstr ""
+
+#: app_admin/users/models.py:46
+msgid "is staff"
+msgstr ""
+
+#: app_admin/users/models.py:47
+msgid "Use this option for create Staff"
+msgstr ""
+
+#: app_admin/users/models.py:50
+msgid "last login"
+msgstr ""
+
+#: app_admin/users/models.py:52
+msgid "Last login time"
+msgstr ""
+
+#: app_admin/users/models.py:55
+msgid "created at"
+msgstr ""
+
+#: app_admin/users/models.py:56
+msgid "Creation time"
+msgstr ""
+
+#: app_admin/users/models.py:62
+msgid "Administrator"
+msgstr ""
+
+#: app_admin/users/models.py:63
+msgid "Administrators"
+msgstr ""
+
+#: app_admin/users/models.py:71
+msgid "is email verified"
+msgstr ""
+
+#: app_admin/users/models.py:74
+msgid "surname"
+msgstr ""
+
+#: app_admin/users/models.py:75
+msgid "phone"
+msgstr ""
+
+#: app_admin/users/models.py:76
+msgid "is phone verified"
+msgstr ""
+
+#: app_admin/users/models.py:77
+msgid "avatar url"
+msgstr ""
+
+#: app_admin/users/models.py:82
+msgid "User"
+msgstr ""
+
+#: app_api/middlewares/error_handler.py:19
+msgid "Unexpected error. Please try later."
+msgstr ""
+
+#: app_api/middlewares/rate_limiter.py:45
+msgid "Too Many Requests"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:7
+msgid "Bad request"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:11
+msgid "Technical issue"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:15
+msgid "Finished unsuccessfully"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:19
+msgid "Unauthorized"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:23
+msgid "Forbidden"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:27
+msgid "Not found"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:31
+msgid "Method not allowed"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:35
+msgid "Conflict"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:39
+msgid "Unsupported"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:43
+msgid "Failed dependency"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:47
+msgid "Upgrade required"
+msgstr ""
+
+#: core/exceptions/common_exception_messages.py:51
+msgid "Too many requests"
+msgstr ""

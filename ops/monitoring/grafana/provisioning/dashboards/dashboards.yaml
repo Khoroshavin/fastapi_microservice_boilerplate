@@ -1,0 +1,125 @@
+apiVersion: 1
+
+providers:
+
+  - name: 'app_1'
+    folder: App
+    orgId: 1
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/app/app_1.json
+
+  - name: 'app_2'
+    orgId: 1
+    folder: App
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/app/app_2.json
+
+  - name: 'app_3'
+    orgId: 1
+    folder: App
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/app/app_3.json
+
+  - name: 'worker_1'
+    orgId: 1
+    folder: Worker
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/worker/worker_1.json
+
+  - name: 'worker_2'
+    orgId: 1
+    folder: Worker
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/worker/worker_2.json
+
+  - name: 'flower_1'
+    orgId: 1
+    folder: Worker
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/worker/flower_1.json
+
+  - name: 'system_1'
+    orgId: 1
+    folder: System
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/system/system_1.json
+
+
+  - name: 'rabbitmq_1'
+    orgId: 1
+    folder: Infra
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/infra/rabbitmq_1.json
+
+
+  - name: 'postgres_1'
+    orgId: 1
+    folder: Infra
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/infra/postgres_1.json
+
+
+  - name: 'redis_1'
+    orgId: 1
+    folder: Infra
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/infra/redis_1.json
+
+
+  - name: 'redis_2'
+    orgId: 1
+    folder: Infra
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/infra/redis_2.json
+
+
+  - name: 'pgbouncer_1'
+    orgId: 1
+    folder: Infra
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/infra/pgbouncer_1.json
+
+  - name: 'pgbouncer_2'
+    orgId: 1
+    folder: Infra
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /etc/grafana/provisioning/dashboards/infra/pgbouncer_2.json

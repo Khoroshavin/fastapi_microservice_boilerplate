@@ -1,0 +1,16 @@
+version: '3'
+
+tasks:
+
+  alembic-init:
+    desc: Alembic init
+    internal: true
+    cmds:
+      - docker compose {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_API}} alembic init -t async migrations
+
+  init:
+    desc: Init database
+    cmds:
+      - cd src/
+      - task: alembic-init
+

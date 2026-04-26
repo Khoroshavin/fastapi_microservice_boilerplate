@@ -1,0 +1,31 @@
+version: '3'
+
+tasks:
+
+  # Api App
+  makemigrations:
+    desc: Make new migration (in Api App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_API}} alembic revision --autogenerate'
+
+  migrate:
+    desc: Migrate new migrations (in Api App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_API}} alembic upgrade head'
+
+  downgrade:
+    desc: Downgrade migration (in Api App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_API}} alembic downgrade -1 --yes'
+
+  # Admin App
+  makemigrations-django:
+    desc: Make new migration (in Admin App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_ADMIN}} python app_admin/manage.py makemigrations'
+
+  migrate-django:
+    desc: Migrate new migrations (in Admin App)
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_ADMIN}} python app_admin/manage.py migrate'
+

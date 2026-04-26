@@ -1,0 +1,54 @@
+# https://taskfile.dev/
+version: '3'
+
+vars:
+  DC: docker compose
+
+  COMPOSE_NAME_API: app_api
+  COMPOSE_NAME_ADMIN: app_admin
+  COMPOSE_FILE: -f ops/docker-compose.yml
+
+  # turn OFF monitoring
+  COMPOSE_FILE_MONITORING: ""
+  # turn ON monitoring
+  #COMPOSE_FILE_MONITORING: -f ops/monitoring.yml
+
+dotenv: ['.env']
+
+tasks:
+  default:
+    cmds:
+      - task -l
+
+includes:
+  environment:
+    taskfile: ops/taskfiles/Environment.yml
+    flatten: true
+  dependencies:
+    taskfile: ops/taskfiles/Dependencies.yml
+    flatten: true
+  docker:
+    taskfile: ops/taskfiles/Docker.yml
+    flatten: true
+  database:
+    taskfile: ops/taskfiles/Database.yml
+    flatten: true
+  test:
+    taskfile: ops/taskfiles/Tests.yml
+    flatten: true
+  manage:
+    taskfile: ops/taskfiles/Manage.yml
+    flatten: true
+  migration:
+    taskfile: ops/taskfiles/Migrations.yml
+    flatten: true
+  translate:
+    taskfile: ops/taskfiles/Translate.yml
+    flatten: true
+  ruff:
+    taskfile: ops/taskfiles/Ruff.yml
+    flatten: true
+  static:
+    taskfile: ops/taskfiles/Static.yml
+    flatten: true
+

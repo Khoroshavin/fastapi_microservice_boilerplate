@@ -1,0 +1,9 @@
+version: '3'
+
+tasks:
+
+  sync:
+    desc: Sync dependencies
+    cmds:
+      - uv sync --all-groups
+

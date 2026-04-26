@@ -1,0 +1,16 @@
+# https://taskfile.dev/
+version: '3'
+
+vars:
+  INFISICAL_DOMAIN: '{{ .ENV.INFISICAL_DOMAIN | default "https://your.infisical.dev" }}'
+  INFISICAL_PATH: '{{ .ENV.INFISICAL_PATH | default "/API" }}'
+  INFISICAL_ENV: '{{ .ENV.INFISICAL_ENV | default "dev" }}'
+  INFISICAL_PROJECT_ID: '{{ .ENV.INFISICAL_PROJECT_ID | default "your-project-id" }}'
+
+tasks:
+
+  env-export:
+    desc: Export env
+    cmds:
+      - infisical export --silent --projectId={{ .INFISICAL_PROJECT_ID }} --domain {{ .INFISICAL_DOMAIN }} --path {{ .INFISICAL_PATH }} --env {{ .INFISICAL_ENV }} > .env
+

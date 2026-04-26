@@ -1,0 +1,30 @@
+version: '3'
+
+tasks:
+
+  build:
+    desc: Build the container image
+    cmds:
+      - task: sync
+      - '{{.DC}} {{.COMPOSE_FILE}} {{.COMPOSE_FILE_MONITORING}} build'
+
+  build-cache:
+    desc: Build the container image w/o cache
+    cmds:
+      - task: sync
+      - '{{.DC}} {{.COMPOSE_FILE}} {{.COMPOSE_FILE_MONITORING}} build --no-cache'
+
+  up:
+    desc: Docker run app
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} {{.COMPOSE_FILE_MONITORING}} up --force-recreate --remove-orphans'
+
+  stop:
+    desc: Docker stop app
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} {{.COMPOSE_FILE_MONITORING}} stop'
+
+  down:
+    desc: Docker down
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} {{.COMPOSE_FILE_MONITORING}} down'

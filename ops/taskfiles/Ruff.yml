@@ -1,0 +1,18 @@
+version: '3'
+
+tasks:
+  lint:
+    desc: Ruff linter with auto fix
+    cmds:
+      - ruff check --fix src/
+
+  ty:
+    desc: Type checker
+    cmds:
+      - ty check --project src
+
+  format:
+    desc: Ruff formatter
+    cmds:
+      - ruff format src
+

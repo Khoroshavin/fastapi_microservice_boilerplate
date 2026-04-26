@@ -1,0 +1,8 @@
+version: '3'
+
+tasks:
+
+  createsuperuser:
+    desc: Create Admin App superuser
+    cmds:
+      - '{{.DC}} {{.COMPOSE_FILE}} exec -it {{.COMPOSE_NAME_ADMIN}} python app_admin/manage.py createsuperuser'

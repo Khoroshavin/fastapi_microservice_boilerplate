@@ -1,0 +1,296 @@
+name: fastapi_template
+
+services:
+
+  app_api:
+    container_name: APP_API
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    build:
+      context: ../
+      dockerfile: ops/app_api.Dockerfile
+    ports:
+        - '8000:8000'
+    depends_on:
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      pgbouncer:
+        condition: service_healthy
+    volumes:
+      - ../src:/app
+      - ../data/media:/app/media
+      - ../data/static:/app/static
+    labels:
+      logging: 'logging'
+
+
+  app_msg_stream_rabbitmq:
+    container_name: APP_MSG_STREAM_rabbitmq
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    build:
+      context: ../
+      dockerfile: ops/app_msg_stream.Dockerfile
+    ports:
+        - '8002:8002'
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - ../src:/app
+    labels:
+      logging: 'logging'
+    entrypoint: >
+      sh -c "
+        faststream run app_msg_stream.app:rabbit_app --reload &
+        faststream docs serve app_msg_stream.app:rabbit_app --host 0.0.0.0 --port 8002
+      "
+
+
+  app_msg_stream_kafka:
+    container_name: APP_MSG_STREAM_kafka
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    build:
+      context: ../
+      dockerfile: ops/app_msg_stream.Dockerfile
+    ports:
+        - '8003:8003'
+    depends_on:
+      kafka:
+        condition: service_healthy
+    volumes:
+      - ../src:/app
+    labels:
+      logging: 'logging'
+    entrypoint: >
+      sh -c "
+        faststream run app_msg_stream.app:kafka_app --reload &
+        faststream docs serve app_msg_stream.app:kafka_app --host 0.0.0.0 --port 8003
+      "
+
+
+  app_worker:
+    container_name: APP_WORKER
+    hostname: app_worker
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    build:
+      context: ../
+      dockerfile: ops/app_worker.Dockerfile
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      pgbouncer:
+        condition: service_healthy
+    labels:
+      logging: 'logging'
+
+
+  app_beat:
+    container_name: APP_BEAT
+    hostname: app_beat
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    build:
+      context: ../
+      dockerfile: ops/app_beat.Dockerfile
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+
+  app_admin:
+    container_name: APP_ADMIN
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    build:
+      context: ../
+      dockerfile: ops/app_admin.Dockerfile
+    ports:
+        - '8001:8001'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../src:/app
+      - ../data/media:/app/media
+      - ../data/static:/app/static
+    labels:
+      logging: 'logging'
+
+
+  postgres:
+    image: postgres:18.0-alpine
+    container_name: POSTGRES
+    restart: unless-stopped
+    ports:
+      - '5432:5432'
+    env_file:
+      - ../.env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    command: >
+      postgres -c max_connections=200
+               -c shared_buffers=256MB
+               -c effective_cache_size=768MB
+               -c maintenance_work_mem=64MB
+               -c checkpoint_completion_target=0.7
+               -c wal_buffers=16MB
+               -c default_statistics_target=100
+               -c jit=off
+    volumes:
+      - ../data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    container_name: PGBOUNCER
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      DB_HOST: ${POSTGRES_HOST}
+      DB_PORT: ${POSTGRES_PORT}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_NAME: ${POSTGRES_DB}
+      LISTEN_PORT: 6432
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: 1000
+      DEFAULT_POOL_SIZE: 100
+      AUTH_TYPE: scram-sha-256
+      ADMIN_USERS: ${POSTGRES_USER}
+      ADMIN_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - '6432:6432'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../data/pgbouncer:/etc/pgbouncer/
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-p", "6432", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 3s
+
+
+  redis:
+    image: redis:8.6.2-alpine
+    container_name: REDIS
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    env_file:
+      - ../.env
+    command: >
+      redis-server
+      --requirepass ${REDIS_PASSWORD}
+      --appendonly yes
+      --save 60 1000
+      --loglevel debug
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 3s
+    volumes:
+      - ../data/redis:/data
+
+
+  rabbitmq:
+    image: rabbitmq:4.1.2-management
+    container_name: RABBITMQ
+    hostname: rabbitmq
+    restart: unless-stopped
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+      - '15692:15692'
+    env_file:
+      - ../.env
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    command: >
+      bash -c "rabbitmq-plugins enable rabbitmq_prometheus && rabbitmq-server"
+    volumes:
+      - ../data/rabbitmq:/var/lib/rabbitmq/
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 3s
+
+
+  kafka:
+    image: apache/kafka:4.2.0
+    container_name: KAFKA
+    restart: unless-stopped
+    ports:
+      - '9092:9092'
+      - '9093:9093'
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@KAFKA:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+
+      # -------------------------
+      # Listeners
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      #KAFKA_INTER_BROKER_LISTENER_NAME: SASL_PLAINTEXT
+      #KAFKA_LISTENERS: SASL_PLAINTEXT://:9092,CONTROLLER://:9093
+      #KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: SASL_PLAINTEXT:SASL_PLAINTEXT,CONTROLLER:PLAINTEXT
+
+      # -------------------------
+      # AUTH
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      #KAFKA_ADVERTISED_LISTENERS: SASL_PLAINTEXT://kafka:9092
+      #KAFKA_SECURITY_PROTOCOL: SASL_PLAINTEXT
+      #KAFKA_SASL_ENABLED_MECHANISMS: SCRAM-SHA-512
+
+      # -------------------------
+      # User setup
+      KAFKA_SUPER_USERS: User:KAFKA_USERNAME
+
+      # -------------------------
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_NUM_PARTITIONS: 1
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+
+    volumes:
+      - ../data/kafka:/var/lib/kafka/
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "echo > /dev/tcp/localhost/9092" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+

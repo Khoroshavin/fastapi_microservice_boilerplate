@@ -1,0 +1,140 @@
+name: CI STAGING
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ dev ]
+  pull_request:
+    branches: [ dev ]
+
+
+env:
+  ENV: staging
+
+
+jobs:
+
+
+  app_api:
+    name:  Build and Push app_api image to Registry
+    runs-on: ubuntu-latest
+
+    env:
+      TAG: app_api
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v5
+
+      - name: Build image
+        run: docker build --platform linux/amd64 -f ops/${{ env.TAG }}.Dockerfile . -t ${{ secrets.REGISTRY_URL }}/${{ secrets.PROJECT_NAME }}_${{ env.TAG }}_${{ env.ENV }}:latest
+
+      - name: Login to Private Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ secrets.REGISTRY_URL }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Push image
+        run: docker push ${{ secrets.REGISTRY_URL }}/${{ secrets.PROJECT_NAME }}_${{ env.TAG }}_${{ env.ENV }}:latest
+
+  app_admin:
+    name:  Build and Push app_admin image to Registry
+    runs-on: ubuntu-latest
+
+    env:
+      TAG: app_admin
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v5
+
+      - name: Build image
+        run: docker build --platform linux/amd64 -f ops/${{ env.TAG }}.Dockerfile . -t ${{ secrets.REGISTRY_URL }}/${{ secrets.PROJECT_NAME }}_${{ env.TAG }}_${{ env.ENV }}:latest
+
+      - name: Login to Private Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ secrets.REGISTRY_URL }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Push image
+        run: docker push ${{ secrets.REGISTRY_URL }}/${{ secrets.PROJECT_NAME }}_${{ env.TAG }}_${{ env.ENV }}:latest
+
+
+  app_beat:
+    name:  Build and Push app_beat image to Registry
+    runs-on: ubuntu-latest
+
+    env:
+      TAG: app_beat
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v5
+
+      - name: Build image
+        run: docker build --platform linux/amd64 -f ops/${{ env.TAG }}.Dockerfile . -t ${{ secrets.REGISTRY_URL }}/${{ secrets.PROJECT_NAME }}_${{ env.TAG }}_${{ env.ENV }}:latest
+
+      - name: Login to Private Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ secrets.REGISTRY_URL }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Push image
+        run: docker push ${{ secrets.REGISTRY_URL }}/${{ secrets.PROJECT_NAME }}_${{ env.TAG }}_${{ env.ENV }}:latest
+
+
+  app_worker:
+    name:  Build and Push app_worker image to Registry
+    runs-on: ubuntu-latest
+
+    env:
+      TAG: app_worker
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v5
+
+      - name: Build image
+        run: docker build --platform linux/amd64 -f ops/${{ env.TAG }}.Dockerfile . -t ${{ secrets.REGISTRY_URL }}/${{ secrets.PROJECT_NAME }}_${{ env.TAG }}_${{ env.ENV }}:latest
+
+      - name: Login to Private Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ secrets.REGISTRY_URL }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Push image
+        run: docker push ${{ secrets.REGISTRY_URL }}/${{ secrets.PROJECT_NAME }}_${{ env.TAG }}_${{ env.ENV }}:latest
+
+
+  app_msg_stream:
+    name:  Build and Push app_msg_stream image to Registry
+    runs-on: ubuntu-latest
+
+    env:
+      TAG: app_msg_stream
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v5
+
+      - name: Build image
+        run: docker build --platform linux/amd64 -f ops/${{ env.TAG }}.Dockerfile . -t ${{ secrets.REGISTRY_URL }}/${{ secrets.PROJECT_NAME }}_${{ env.TAG }}_${{ env.ENV }}:latest
+
+      - name: Login to Private Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ secrets.REGISTRY_URL }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Push image
+        run: docker push ${{ secrets.REGISTRY_URL }}/${{ secrets.PROJECT_NAME }}_${{ env.TAG }}_${{ env.ENV }}:latest
+

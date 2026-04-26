@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {
+    "default": {
+      "format": "%(asctime)s %(levelname)s %(message)s"
+    }
+  },
+  "handlers": {
+    "default": {
+      "level": "DEBUG",
+      "class": "logging.StreamHandler",
+      "formatter": "default",
+      "stream": "ext://sys.stdout"
+    }
+  },
+  "root": {
+    "handlers": [
+      "default"
+    ],
+    "level": "DEBUG",
+    "propagate": false
+  },
+  "loggers": {
+    "": {
+      "handlers": ["default"],
+      "propagate": false,
+      "level": "DEBUG"
+    },
+    "celery": {
+      "handlers": ["default"],
+      "propagate": false,
+      "level": "DEBUG"
+    },
+    "gunicorn": {
+      "handlers": ["default"],
+      "level": "INFO"
+    },
+    "gunicorn.access": {
+      "handlers": ["default"],
+      "propagate": false,
+      "level": "DEBUG"
+    },
+    "uvicorn": {
+      "handlers": ["default"],
+      "propagate": false,
+      "level": "DEBUG"
+    },
+    "uvicorn.access": {
+      "handlers": ["default"],
+      "propagate": false
+    },
+    "aiokafka": {
+      "level": "INFO",
+      "handlers": [
+        "default"
+      ],
+      "propagate": false
+    }
+  }
+}

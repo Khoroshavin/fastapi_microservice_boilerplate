@@ -1,0 +1,124 @@
+[project]
+requires-python = "==3.13.12"
+version = "1.0.0"
+name = "fastapi_microservice_boilerplate"
+description = "FastAPI microservice boilerplate"
+readme = "readme.md"
+
+authors = [
+  {name = "example.com", email = "info@example.com"}
+]
+maintainers = [
+  {name = "example.com", email = "info@example.com"}
+]
+
+[dependency-groups]
+app_api = [
+    "fastapi[standard]>=0.136.1",
+    "alembic>=1.18.4",
+    "asyncpg>=0.30.0",
+    "fastapi-babel>=1.0.0",
+    "pydantic[email]>=2.13.3",
+    "pydantic-settings>=2.14.0",
+    "httptools>=0.6.4",
+    "uvloop>=0.21.0",
+    "gunicorn>=25.2.0",
+    "sqlalchemy>=2.0.48",
+    "uvicorn>=0.46.0",
+    "passlib>=1.7.4",
+    "sentry-sdk>=2.58.0",
+    "redis[hiredis]",
+    "uuid6>=2025.0.1",
+    "bcrypt>=5.0.0",
+    "pyjwt>=2.12.1",
+    "pytz>=2025.2",
+    "httpx>=0.28.1",
+    "jinja2>=3.1.6",
+    "fastapi-mail>=1.2.6",
+    "mailersend>=2.0.3",
+    "twilio>=9.10.5",
+    "sendgrid>=6.12.5",
+    "prometheus-fastapi-instrumentator>=7.1.0",
+    "stripe>=15.1.0",
+    "faststream[kafka, rabbit]>=0.6.7",
+    "celery>=5.6.3",
+    "aiofiles>=24.1.0",
+    "loguru>=0.7.3",
+    "resend>=2.29.0",
+    "aioboto3>=12.3.0",
+]
+
+app_worker = [
+    "celery[redis]>=5.6.3",
+    "pydantic-settings>=2.14.0",
+    "jinja2>=3.1.6",
+    "fastapi-mail>=1.6.2",
+    "fastapi-babel>=1.0.0",
+    "mailersend>=2.0.3",
+    "sendgrid>=6.12.5",
+    "twilio>=9.10.5",
+    "aiofiles>=24.1.0",
+    "uuid6>=2025.0.1",
+    "sqlalchemy>=2.0.49",
+    "asyncpg>=0.30.0",
+    "loguru>=0.7.3",
+    "resend>=2.29.0",
+    "aio-celery[redis]>=0.22.0",
+]
+
+app_msg_stream = [
+    "faststream[kafka, rabbit, cli, prometheus]>=0.6.7",
+]
+
+app_beat = [
+    "celery[redis]>=5.6.3",
+    "loguru>=0.7.3",
+    "pydantic-settings>=2.14.0",
+]
+
+app_admin = [
+    "gunicorn>=25.1.0",
+    "uvicorn[standard]>=0.46.0",
+    "django>=6.0.4",
+    "django-unfold>=0.90.0",
+    "pydantic-settings>=2.14.0",
+    "uuid6>=2025.0.1",
+    "whitenoise>=6.12.0",
+    "psycopg[binary,pool]>=3.3.3",
+    "loguru>=0.7.3",
+    "django-cleanup>=9.0.0",
+]
+
+tests = [
+    "pytest>=9.0.3",
+    "httpx>=0.28.1",
+    "faker>=40.15.0",
+    "pytest-anyio>=0.0.0",
+    "pytest-asyncio>=1.2.0",
+    "aiosqlite>=0.22.1",
+]
+
+#[tool.uv.sources]
+#
+
+[tool.ruff]
+line-length = 120
+indent-width = 4
+
+[tool.ruff.lint]
+exclude = ["migrations"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ty.src]
+exclude = [
+    "src/migrations",
+]
+
+[tool.ty.environment]
+root = ["./src"]
+python-version = "3.13"

@@ -1,0 +1,430 @@
+# English translations for PROJECT.
+# Copyright (C) 2025 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2025-09-13 07:41+0000\n"
+"PO-Revision-Date: 2025-05-06 07:22+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: admin/settings.py:22
+msgid "English"
+msgstr "English"
+
+#: admin/settings.py:23
+msgid "Česky"
+msgstr "Česky"
+
+#: admin/users/admin.py:43 admin/users/admin.py:116
+msgid "Personal info"
+msgstr "Personal info"
+
+#: admin/users/admin.py:44
+msgid "Permissions"
+msgstr "Permissions"
+
+#: admin/users/admin.py:45 admin/users/admin.py:122
+msgid "Credentials"
+msgstr "Credentials"
+
+#: admin/users/admin.py:46 admin/users/admin.py:118
+msgid "Meta"
+msgstr "Meta"
+
+#: admin/users/admin.py:70
+msgid "ERROR: not allowed to set superuser/staff"
+msgstr "ERROR: not allowed to set superuser/staff"
+
+#: admin/users/admin.py:78
+msgid "ERROR: cannot change password of other superuser"
+msgstr "ERROR: cannot change password of other superuser"
+
+#: admin/users/admin.py:85
+msgid "ERROR: not allowed to change password"
+msgstr "ERROR: not allowed to change password"
+
+#: admin/users/admin.py:89
+msgid "ERROR: cannot change email of other user"
+msgstr "ERROR: cannot change email of other user"
+
+#: admin/users/admin.py:117
+msgid "Contacts"
+msgstr "Contacts"
+
+#: admin/users/apps.py:8 admin/users/apps.py:9 admin/users/models.py:78
+msgid "Users"
+msgstr "Users"
+
+#: admin/users/models.py:45
+msgid ""
+"Hashed password | If password was filled in, will be hashed and stored | "
+"Updatable by SuperUser & Admin them self"
+msgstr ""
+"Hashed password | If password was filled in, will be hashed and stored | "
+"Updatable by SuperUser & Admin them self"
+
+#: admin/users/models.py:49
+msgid "If superuser no group is needed"
+msgstr "If superuser no group is needed"
+
+#: admin/users/models.py:50
+msgid "Is able to login?"
+msgstr "Is able to login?"
+
+#: admin/users/models.py:51
+msgid "Use this option for create Staff"
+msgstr "Use this option for create Staff"
+
+#: admin/users/models.py:52
+msgid "Last login time"
+msgstr "Last login "
+
+#: admin/users/models.py:53
+msgid "Creation time"
+msgstr "Creation time"
+
+#: admin/users/models.py:58
+msgid "Administrator"
+msgstr "Administrator"
+
+#: admin/users/models.py:59
+msgid "Administrators"
+msgstr "Administrators"
+
+#: admin/users/models.py:77
+msgid "User"
+msgstr "User"
+
+#: core/exceptions/common_exception.py:12
+msgid "Bad request"
+msgstr "Bad request"
+
+#: core/exceptions/common_exception.py:15
+msgid "Technical issue"
+msgstr "Technical issue"
+
+#: core/exceptions/common_exception.py:18
+msgid "Finished unsuccessfully"
+msgstr "Finished unsuccessfully"
+
+#: core/exceptions/common_exception.py:21
+#: domains/users/exceptions/user_auth_exceptions.py:12
+msgid "Unauthorized"
+msgstr "Unauthorized"
+
+#: core/exceptions/common_exception.py:24
+msgid "Forbidden"
+msgstr "Forbidden"
+
+#: core/exceptions/common_exception.py:27
+msgid "Not found"
+msgstr "Not found"
+
+#: core/exceptions/common_exception.py:30
+#: domains/users/exceptions/user_auth_exceptions.py:21
+msgid "Method not allowed"
+msgstr "Method not allowed"
+
+#: core/exceptions/common_exception.py:33
+msgid "Conflict"
+msgstr "Conflict"
+
+#: core/exceptions/common_exception.py:36
+msgid "Unsupported"
+msgstr "Unsupported"
+
+#: core/exceptions/common_exception.py:39
+msgid "Failed dependency"
+msgstr "Failed dependency"
+
+#: core/exceptions/common_exception.py:42
+msgid "Upgrade required"
+msgstr "Upgrade required"
+
+#: core/exceptions/common_exception.py:45
+msgid "Too many requests"
+msgstr "Too many requests"
+
+#: core/middlewares/error_handler.py:24
+msgid "Unexpected error. Please try later."
+msgstr "Unexpected error. Please try later."
+
+#: domains/auth/exceptions/auth_exceptions.py:12
+msgid "Sign up failed"
+msgstr "Sign up failed"
+
+#: domains/auth/exceptions/auth_exceptions.py:15
+msgid "Sign in failed"
+msgstr "Sign in failed"
+
+#: domains/auth/exceptions/auth_exceptions.py:18
+#: domains/users/exceptions/user_auth_exceptions.py:15
+msgid "Email is required"
+msgstr "Email is required"
+
+#: domains/auth/exceptions/auth_exceptions.py:21
+#: domains/users/exceptions/user_auth_exceptions.py:18
+msgid "Phone is required"
+msgstr "Phone is required"
+
+#: domains/auth/exceptions/auth_exceptions.py:24
+msgid "Role is not allowed"
+msgstr "Role is not allowed"
+
+#: domains/auth/exceptions/auth_exceptions.py:27
+#, fuzzy
+msgid "Platform is not allowed"
+msgstr "Role is not allowed"
+
+#: domains/emailing/services/account_service.py:33
+msgid "Verify your email for "
+msgstr "Verify your email for "
+
+#: domains/emailing/services/account_service.py:40
+msgid "Verify your email"
+msgstr "Verify your email"
+
+#: domains/emailing/services/account_service.py:41
+msgid "To verify your email, use the confirmation code below in the app."
+msgstr "To verify your email, use the confirmation code below in the app."
+
+#: domains/emailing/services/account_service.py:42
+msgid ""
+"If you have not requested this, please ignore this email. Nothing will "
+"change."
+msgstr ""
+"If you have not requested this, please ignore this email. Nothing will "
+"change."
+
+#: domains/emailing/services/account_service.py:43
+msgid "Verify email"
+msgstr "Verify email"
+
+#: domains/emailing/services/account_service.py:44
+#: modules/emails/handlers.py:40
+msgid "Sent by"
+msgstr "Sent by"
+
+#: domains/users/exceptions/user_exceptions.py:12
+msgid "User not found"
+msgstr "User not found"
+
+#: domains/users/exceptions/user_exceptions.py:15
+msgid "The user is already registered"
+msgstr "The user is already registered"
+
+#: domains/users/exceptions/user_exceptions.py:18
+#, fuzzy
+msgid "The user with this credentials is already exists"
+msgstr "The user is already registered"
+
+#: domains/users/exceptions/user_exceptions.py:21
+#, fuzzy
+msgid "Registration failed"
+msgstr "Sign up failed"
+
+#: domains/users/exceptions/user_exceptions.py:24
+msgid "Account not activated"
+msgstr "Account not activated"
+
+#: domains/users/exceptions/user_exceptions.py:27
+msgid "Email not verified"
+msgstr "Email not verified"
+
+#: domains/users/exceptions/user_exceptions.py:30
+msgid "Login failed, please check username and password"
+msgstr "Login failed, please check username and password"
+
+#: domains/users/exceptions/user_exceptions.py:33
+#, fuzzy
+msgid "Incorrect credentials"
+msgstr "Invalid login credentials"
+
+#: domains/users/exceptions/user_exceptions.py:36
+msgid "Account could not be deleted, please try again later"
+msgstr "Account could not be deleted, please try again later"
+
+#: domains/users/exceptions/user_exceptions.py:39
+msgid "Password has not been not changed"
+msgstr "Password has not been not changed"
+
+#: domains/users/exceptions/user_exceptions.py:42
+#, fuzzy
+msgid "Password is required"
+msgstr "Phone is required"
+
+#: domains/users/exceptions/user_exceptions.py:45
+msgid "Invalid code"
+msgstr "Invalid code"
+
+#: domains/users/exceptions/user_exceptions.py:48
+#, fuzzy
+msgid "Password is not have been set yet"
+msgstr "Password must not be empty"
+
+#: domains/users/exceptions/user_exceptions.py:51
+msgid "Password is already have been set"
+msgstr "Password is already have been set"
+
+#: domains/users/exceptions/user_exceptions.py:54
+msgid "New password cant be same as the old one"
+msgstr "New password cant be same as the old one"
+
+#: domains/users/exceptions/user_exceptions.py:57
+#, fuzzy
+msgid "User update failed"
+msgstr "User update failed"
+
+#: domains/users/exceptions/user_exceptions.py:60
+#, fuzzy
+msgid "Password forgot request failed"
+msgstr "Password has not been not changed"
+
+#: domains/users/exceptions/user_exceptions.py:63
+msgid "Password forgot submit failed"
+msgstr "Password forgot submit failed"
+
+#: domains/users/exceptions/user_exceptions.py:66
+msgid "Phone number is not added yet"
+msgstr "Phone number is not added yet"
+
+#: domains/users/exceptions/user_exceptions.py:69
+msgid "Email is not added yet"
+msgstr "Email is not added yet"
+
+#: domains/users/messages/password_messages.py:8
+msgid "New password must be different from the old one"
+msgstr "New password must be different from the old one"
+
+#: domains/users/messages/password_messages.py:12
+msgid "Password changed successfully"
+msgstr "Password changed successfully"
+
+#: domains/users/messages/password_messages.py:16
+#, fuzzy
+msgid "Password set successfully"
+msgstr "Password set successfully"
+
+#: domains/users/messages/password_messages.py:20
+#, fuzzy
+msgid "Password updated successfully"
+msgstr "Password updated successfully"
+
+#: domains/users/messages/password_messages.py:24
+msgid "Password forgot sms sent"
+msgstr "Password forgot sms sent"
+
+#: domains/users/messages/password_messages.py:28
+msgid "Password forgot email sent"
+msgstr "Password forgot email sent"
+
+#: domains/users/messages/user_messages.py:8
+msgid "Profile data updated"
+msgstr "Profile data updated"
+
+#: domains/users/messages/user_messages.py:12
+#, fuzzy
+msgid "Verification email sent"
+msgstr "Verification email was sent"
+
+#: domains/users/messages/user_messages.py:16
+msgid "Email verified"
+msgstr "Email verified"
+
+#: domains/users/messages/user_messages.py:20
+#, fuzzy
+msgid "Email already verified"
+msgstr "Email already verified"
+
+#: domains/users/messages/user_messages.py:24
+msgid "Verification code sent"
+msgstr "Verification code sent"
+
+#: domains/users/messages/user_messages.py:28
+msgid "Phone already verified"
+msgstr "Phone already verified"
+
+#: domains/users/messages/user_messages.py:32
+msgid "Phone verified"
+msgstr "Phone verified"
+
+#: domains/users/messages/user_messages.py:36
+msgid "Use this code to reset password:"
+msgstr "Use this code to reset password: "
+
+#: domains/users/messages/user_messages.py:40
+msgid "Code is valid"
+msgstr "Code is valid"
+
+#: domains/users/services/user_api_verify_service.py:108
+msgid "Use this code to verify your phone number: "
+msgstr "Use this code to verify your phone number: "
+
+#: modules/emails/handlers.py:25
+msgid "Reset password for "
+msgstr "Reset password for "
+
+#: modules/emails/handlers.py:34
+msgid "Reset your password"
+msgstr "Reset your password"
+
+#: modules/emails/handlers.py:35
+#, fuzzy
+msgid "To reset your password, please use the confirmation code below in the app. "
+msgstr "To reset your password, please use the confirmation code below in the app."
+
+#: modules/emails/handlers.py:37
+msgid ""
+"If you have not requested this, please ignore this email. Your password "
+"will not be changed."
+msgstr ""
+"If you have not requested this, please ignore this email. Your password "
+"will not be changed."
+
+#: modules/emails/handlers.py:39
+msgid "Reset password"
+msgstr "Reset password"
+
+#: modules/security/password/exceptions.py:12
+msgid "The minimum password length is "
+msgstr "The minimum password length is "
+
+#: modules/security/password/exceptions.py:12
+msgid "characters"
+msgstr "characters"
+
+#: modules/security/password/exceptions.py:16
+msgid "Password too long"
+msgstr "Password too long"
+
+#: modules/security/password/exceptions.py:19
+msgid "Password must contain digits"
+msgstr "Password must contain digits"
+
+#: modules/security/password/exceptions.py:22
+msgid "Password must contain lower case letters"
+msgstr "Password must contain lower case letters"
+
+#: modules/security/password/exceptions.py:25
+msgid "Password must contain upper case letters"
+msgstr "Password must contain upper case letters"
+
+#: modules/security/password/exceptions.py:28
+msgid "Password must not be empty"
+msgstr "Password must not be empty"
+
+#: modules/security/password/exceptions.py:32
+msgid "Password must be a string"
+msgstr "Password must be a string"
+

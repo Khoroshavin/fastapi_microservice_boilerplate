@@ -1,0 +1,169 @@
+name: fastapi_template
+
+services:
+
+  # TODO: healthcheck
+
+#  worker_exporter_1:
+#    container_name: WORKER_EXPORTER
+#    image: danihodovic/celery-exporter:latest
+#    depends_on:
+#      - worker
+#    ports:
+#      - '9808:9808'
+#    environment:
+#      - CE_BROKER_URL=amqp://RABBITMQ_USER:RABBITMQ_PASSWORD@rabbitmq:5672
+
+
+#  worker_exporter_2:
+#    image: ovalmoney/celery-exporter:latest
+#    environment:
+#      - CELERY_EXPORTER_BROKER_URL=amqp://RABBITMQ_USER:RABBITMQ_PASSWORD@rabbitmq:5672
+#      - CELERY_EXPORTER_LISTEN_ADDRESS=0.0.0.0:9540
+#      - CELERY_EXPORTER_ENABLE_EVENTS=true
+#      - CELERY_EXPORTER_NAMESPACE=celery
+#    ports:
+#      - "9540:9540"
+#    depends_on:
+#      - rabbitmq
+
+
+  node-exporter:
+    image: prom/node-exporter:v1.10.2
+    container_name: NODE_EXPORTER
+    restart: unless-stopped
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.rootfs=/rootfs'
+      - '--path.sysfs=/host/sys'
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc|monitoring)($$|/)'
+    ports:
+        - '9100:9100'
+
+
+  postgres_exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter
+    container_name: POSTGRES_EXPORTER
+    restart: unless-stopped
+    environment:
+      - DATA_SOURCE_NAME=postgresql://POSTGRES_USER:POSTGRES_PASSWORD@postgres:5432/POSTGRES_DB?sslmode=disable
+    ports:
+      - '9187:9187'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.82.0-alpine
+    container_name: redis-exporter
+    restart: unless-stopped
+    ports:
+      - '9121:9121'
+    environment:
+      REDIS_ADDR: redis://redis:6379
+      REDIS_PASSWORD: REDIS_PASSWORD
+    depends_on:
+      - redis
+
+
+#  pgbouncer-exporter:
+#    image: prometheuscommunity/pgbouncer-exporter:v0.12.0
+#    ports:
+#      - '9127:9127'
+#    environment:
+#      - POSTGRES_HOST=postgres
+#      - POSTGRES_USER=POSTGRES_USER
+#      - POSTGRES_PASSWORD=POSTGRES_PASSWORD
+
+
+#  kafka-exporter:
+#    container_name: KAFKA_EXPORTER
+#    image: danielqsj/kafka-exporter:v1.9.0
+#    command:
+#      - "--kafka.server=kafka:9092"
+#      - "--kafka.version=4.0.1"
+##      - "--sasl.username=KAFKA_USERNAME"
+##      - "--sasl.password=KAFKA_PASSWORD"
+##      - "--sasl.enabled=true"
+##      - "--sasl.mechanism=SCRAM-SHA-256"
+#    ports:
+#      - '9308:9308'
+#    depends_on:
+#      kafka:
+#        condition: service_healthy
+
+
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:v1.137.0
+    container_name: VICTORIAMETRICS
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/victoriametrics/scrape.yaml:/etc/victoriametrics/scrape.yaml:ro
+      - ../data/victoriametrics/data:/victoria-metrics-data
+    ports:
+      - "8428:8428"
+      - "8429:8429"
+      - "8080:8080"
+    command:
+      - "--storageDataPath=/victoria-metrics-data"
+      - "--httpListenAddr=:8428"
+      - "--promscrape.config=/etc/victoriametrics/scrape.yaml"
+
+
+  loki:
+    image: grafana/loki:3.5.12
+    container_name: LOKI
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/loki/loki-config.yml:/etc/loki/loki-config.yml
+      - ../data/loki/data:/data
+    command:
+      - "-config.file=/etc/loki/loki-config.yml"
+    ports:
+      - '3100:3100'
+
+
+  promtail:
+    image:  grafana/promtail:3.5.12
+    container_name: PROMTAIL
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - ./monitoring/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml
+    command:
+      - "-config.file=/etc/promtail/promtail-config.yml"
+
+
+  grafana:
+    image: grafana/grafana:12.3.5
+    container_name: GRAFANA
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GF_SECURITY_ADMIN_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: false
+      GF_ANALYTICS_REPORTING_ENABLED: false
+    logging:
+      driver: syslog
+      options:
+        syslog-address: "udp://127.0.0.1:5123"
+        tag: 'grafana'
+    ports:
+      - '3001:3000'
+    volumes:
+      - ./monitoring/grafana/provisioning/:/etc/grafana/provisioning/
+      - ./monitoring/grafana/provisioning/dashboards/:/etc/grafana/provisioning/dashboards/
+      - ../data/grafana:/var/lib/grafana
+    depends_on:
+      - victoriametrics
+      - loki
+      - promtail
+
